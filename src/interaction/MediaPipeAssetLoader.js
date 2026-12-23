@@ -9,8 +9,8 @@ export const WASM_FALLBACK_BASES = [
   'https://unpkg.com/@mediapipe/tasks-vision@0.10.35/wasm',
 ];
 export const MODEL_FALLBACK_URLS = [
-  'https://cdn.jsdelivr.net/gh/zwxll/galaxy-christmas-tree@main/public/mediapipe/hand_landmarker.task',
-  'https://fastly.jsdelivr.net/gh/zwxll/galaxy-christmas-tree@main/public/mediapipe/hand_landmarker.task',
+  'https://cdn.jsdelivr.net/gh/botianlabs/galaxy-christmas-tree@main/public/mediapipe/hand_landmarker.task',
+  'https://fastly.jsdelivr.net/gh/botianlabs/galaxy-christmas-tree@main/public/mediapipe/hand_landmarker.task',
 ];
 
 export const EXPECTED_BYTES = {

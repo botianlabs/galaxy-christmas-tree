@@ -2,6 +2,7 @@
 
 基于 **Three.js (WebGL2 GLSL ES 3.00)** 与 **MediaPipe Hands** 构建的互动 3D 星河粒子圣诞树，融合螺旋生长开场动画、多主题切换、可编辑冬日祝福与粒子文字烟花、内置圣诞音乐与真实烟花音效、3D 圆形流金照片画廊、二维码分享与摄像头手势交互。
 
+[在线体验](https://botianlabs.github.io/galaxy-christmas-tree/)
 
 ## 效果预览
 
@@ -66,3 +67,7 @@ npm run build
 ```
 
 分享后端安装与部署见 [Supabase 部署清单](./supabase/README.md)。
+
+## 原作来源
+
+原作来自 `zwxll/galaxy-christmas-tree`，原作者为 `zwxll`（抖音 `Vvxxx1223`）。当前版本由 `botianlabs` 维护。
