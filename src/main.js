@@ -79,8 +79,10 @@ async function start() {
   );
 
   const photoStore = sharedTree ? null : new PhotoStore();
+  const startInGallery = Boolean(sharedTree?.photos.length);
 
   const experience = new Experience(canvas, {
+    startInGallery,
     onStatus: (info) => controls?.updateStatus(info),
     onError: (msg) => showFatalError(msg),
     onSpark: () => sound.playSpark((experience._ndc?.x || 0) * 0.65),
@@ -160,6 +162,11 @@ async function start() {
     experience.mobile,
     () => controls.setToolbarHidden(true)
   );
+  if (startInGallery) {
+    document.body.classList.remove('intro-pending');
+    controls.openPhotoModal();
+    handController.schedulePreload();
+  }
   syncPlayback();
   controls.updateStatus({
     count: experience.treeParticles.particleCount,

@@ -2,7 +2,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../config/supabase.js';
 import { normalizeImageFile } from './PhotoStore.js';
 
 export const MAX_SHARE_PHOTOS = 25;
-const IDENTITY_KEY = 'galaxy_tree_share_identity';
+const IDENTITY_KEY = 'galaxy_tree_share_identity:' + SUPABASE_URL;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const key = /^[a-f0-9]{64}$/;
 const hex = (bytes) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -139,6 +139,9 @@ export function treeShareIdentity(storage = localStorage) {
 }
 
 export async function requestTreeShare(input) {
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+    throw new Error('照片分享服务尚未配置');
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 45_000);
   try {

@@ -113,8 +113,9 @@ export class Experience {
       ribbonColor: new THREE.Vector3(...this.targetTheme.ribbonColor),
     };
 
-    this.mode = 'TREE';
-    this.modeBeforeFocus = 'TREE';
+    const startInGallery = options.startInGallery === true;
+    this.mode = startInGallery ? 'SCATTER' : 'TREE';
+    this.modeBeforeFocus = this.mode;
     this.focusedPhotoId = null;
     this.hoveredPhotoId = null;
     this.photoFocusFromPinch = false;
@@ -122,17 +123,17 @@ export class Experience {
     this.gesturePerformanceMode = false;
     this._handAim = new THREE.Vector2();
     this._reticleVisible = false;
-    this.scatterFactor = 0;
+    this.scatterFactor = startInGallery ? 1 : 0;
     this.countdownElapsed = null;
     this.fireworkCountdown = false;
     this.autoRotate = true;
 
     this.introDuration = 3.6;
-    this.introElapsed = 0;
-    this.introProgress = 0;
-    this.introStarBurstDone = false;
-    this.introUiRevealed = false;
-    this.introCompleted = false;
+    this.introElapsed = startInGallery ? this.introDuration : 0;
+    this.introProgress = startInGallery ? 1 : 0;
+    this.introStarBurstDone = startInGallery;
+    this.introUiRevealed = startInGallery;
+    this.introCompleted = startInGallery;
 
     const baseDist = this._defaultDistance();
     this.yaw = -Math.PI * 0.85;
