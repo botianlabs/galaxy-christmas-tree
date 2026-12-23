@@ -67,7 +67,3 @@ npm run build
 ```
 
 分享后端安装与部署见 [Supabase 部署清单](./supabase/README.md)。
-
-## 原作来源
-
-原作来自 `zwxll/galaxy-christmas-tree`，原作者为 `zwxll`（抖音 `Vvxxx1223`）。当前版本由 `botianlabs` 维护。
